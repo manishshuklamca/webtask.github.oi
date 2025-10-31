@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Colorful Calculator - Manish Shukla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .calculator {
+      background: rgba(255,255,255,0.8);
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.13);
+      padding: 30px 15px;
+      width: 320px;
+      margin-bottom: 30px;
+    }
+    .screen {
+      width: 90%;
+      height: 40px;
+      margin: 10px auto 20px auto;
+      font-size: 30px;
+      font-weight: bold;
+      background: #e0c3fc;
+      border-radius: 10px;
+      padding: 5px 10px;
+      border: none;
+      box-shadow: 0 2px 4px #bb6bd9;
+      color: #333;
+      display: block;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+    .buttons button {
+      padding: 18px 0;
+      border-radius: 13px;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.08s;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.1);
+    }
+    .buttons button:active {
+      transform: scale(0.97);
+      opacity: 0.85;
+    }
+
+    /* Colorful buttons */
+    .buttons button:nth-child(1) {background: linear-gradient(90deg, #7928CA, #FF0080);}
+    .buttons button:nth-child(2) {background: linear-gradient(90deg, #FFB347, #FFCC33);}
+    .buttons button:nth-child(3) {background: linear-gradient(90deg, #43cea2, #185a9d);}
+    .buttons button:nth-child(4) {background: linear-gradient(90deg, #fc5c7d, #6a82fb);}
+    .buttons button:nth-child(5) {background: linear-gradient(90deg, #005c97, #363795);}
+    .buttons button:nth-child(6) {background: linear-gradient(90deg, #36D1C4, #1EABE6);}
+    .buttons button:nth-child(7) {background: linear-gradient(90deg, #f7971e, #ffd200);}
+    .buttons button:nth-child(8) {background: linear-gradient(90deg, #fd746c, #ff9068);}
+    .buttons button:nth-child(9) {background: linear-gradient(90deg, #f857a6, #ff5858);}
+    .buttons button:nth-child(10) {background: linear-gradient(90deg, #43cea2, #185a9d);}
+    .buttons button:nth-child(11) {background: linear-gradient(90deg, #833ab4, #fd1d1d);}
+    .buttons button:nth-child(12) {background: linear-gradient(90deg, #56CCF2, #2F80ED);}
+    .buttons button:nth-child(13) {background: linear-gradient(90deg, #43e97b, #38f9d7);}
+    .buttons button:nth-child(14) {background: linear-gradient(90deg, #fa709a, #fee140);}
+    .buttons button:nth-child(15) {background: linear-gradient(90deg, #30cfd0, #330867);}
+    .buttons button:nth-child(16) {background: linear-gradient(90deg, #a1c4fd, #c2e9fb);}
+    .buttons button:nth-child(17) {
+      background: linear-gradient(90deg, #ee5253, #ff6d5e);
+      color: #fff;
+      grid-column: span 2;
+    }
+
+    .typing {
+      border-right: 2px solid #185a9d;
+      font-size: 24px;
+      margin-top: 24px;
+      color: #185a9d;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      min-height: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" class="screen" id="result" readonly>
+    <div class="buttons">
+      <button onclick="dis('1')">1</button>
+      <button onclick="dis('2')">2</button>
+      <button onclick="dis('3')">3</button>
+      <button onclick="dis('+')">+</button>
+      <button onclick="dis('4')">4</button>
+      <button onclick="dis('5')">5</button>
+      <button onclick="dis('6')">6</button>
+      <button onclick="dis('-')">-</button>
+      <button onclick="dis('7')">7</button>
+      <button onclick="dis('8')">8</button>
+      <button onclick="dis('9')">9</button>
+      <button onclick="dis('*')">×</button>
+      <button onclick="dis('0')">0</button>
+      <button onclick="dis('.')">.</button>
+      <button onclick="solve()">=</button>
+      <button onclick="dis('/')">÷</button>
+      <button onclick="clr()">C</button>
+    </div>
+  </div>
+  <div class="typing" id="typing"></div>
+  <script>
+    function dis(val) {
+      document.getElementById("result").value += val;
+    }
+    function clr() {
+      document.getElementById("result").value = "";
+    }
+    function solve() {
+      let x = document.getElementById("result").value;
+      try {
+        document.getElementById("result").value = eval(x);
+      } catch(e) {
+        document.getElementById("result").value = 'गलत इनपुट!';
+      }
+    }
+    // Typing animation for your name
+    const name = "MANISH SHUKLA";
+    let index = 0;
+    function typeName() {
+      document.getElementById("typing").innerHTML = name.substring(0, index) + "<span style='opacity:0.6;'>|</span>";
+      index++;
+      if(index <= name.length) {
+        setTimeout(typeName, 170);
+      } else {
+        index = 0;
+        setTimeout(typeName, 900);
+      }
+    }
+    window.onload = typeName;
+  </script>
+</body>
+</html>
